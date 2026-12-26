@@ -1,84 +1,205 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeConnect - Team 11</title>
 <style>
-body{font-family:Arial;margin:0;background:#eef6ff;text-align:center}
-header{background:#0077ff;color:white;padding:20px}
-nav button{margin:5px;padding:10px 14px;border:0;border-radius:20px;background:white;font-weight:bold}
-section{display:none;background:white;margin:15px;padding:20px;border-radius:15px}
-.active{display:block}
-.btn{background:#0077ff;color:white;padding:12px 20px;border:0;border-radius:10px;margin:5px}
-input{padding:12px;width:80%;border-radius:10px;border:1px solid #ccc}
-.opt{display:block;width:90%;margin:8px auto;padding:12px;border-radius:10px;border:1px solid #0077ff;background:#eef6ff}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;color:#222;padding:16px}
+.box{max-width:760px;margin:auto}
+.head{text-align:center;color:white;padding:24px 10px}
+.head h1{font-size:42px;margin:0}
+.head p{opacity:.95}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:999px;padding:12px 18px;background:white;color:#5b2ea6;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px #0002}
+button:hover{transform:translateY(-2px)}
+.main{background:#ffffffee;border-radius:24px;padding:24px;box-shadow:0 12px 35px #0003}
+.page{display:none}.page.active{display:block}
+input{width:100%;padding:14px;border:2px solid #ddd;border-radius:14px;font-size:16px;margin:10px 0}
+.primary{background:linear-gradient(135deg,#667eea,#764ba2);color:white;width:100%;font-size:17px}
+.card{background:#f3efff;border-radius:18px;padding:18px;margin:14px 0;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.member{background:linear-gradient(135deg,#fff,#efe7ff);border-radius:18px;padding:20px;text-align:center;box-shadow:0 5px 16px #0001}
+.avatar{font-size:38px}
+.sos{background:#e63946;color:white;width:100%;font-size:18px}
+.bar{height:12px;background:#ddd;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#667eea,#f093fb);transition:.3s}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;background:#f3efff}
+#timer{font-size:52px;text-align:center;font-weight:bold;color:#5b2ea6;margin:18px}
+.center{text-align:center}
 </style>
 </head>
 <body>
-<header><h1>🛡️ SafeConnect</h1><p>Stay Safe Online - Team 11</p>
-<nav>
+<div class="box">
+<div class="head"><h1>🛡️ SafeConnect</h1><p>Stay Safe • Stay Smart • Stay Connected</p><b>Team 11 Project</b></div>
+
+<div class="nav">
 <button onclick="show('home')">🏠 Home</button>
-<button onclick="show('report')">🚨 Report</button>
-<button onclick="show('fake')">📰 Fake News</button>
-<button onclick="show('study')">📚 Study</button>
-<button onclick="show('quiz')">❓ Quiz</button>
-<button onclick="show('tips')">💡 Tips</button>
+<button onclick="show('quiz')">🧠 Quiz</button>
+<button onclick="show('study')">⏰ Study</button>
 <button onclick="show('team')">👥 Team 11</button>
-</nav></header>
+</div>
 
-<section id="home" class="active">
+<div class="main">
+<section id="home" class="page active">
 <h2>Welcome to SafeConnect</h2>
-<p>Learn cyber safety, spot fake news and study with focus.</p>
-<input id="name" placeholder="Enter your name"><br><br>
-<button class="btn" onclick="connect()">Connect Safely</button>
-<div id="welcome"></div>
+<p>Your smart companion for online safety, learning and focus.</p>
+<input id="name" placeholder="Enter your name">
+<button class="primary" onclick="connect()">Connect Safely</button>
+<div id="welcome" class="card" style="display:none"></div>
+
+<h3>How are you feeling today?</h3>
+<div class="grid">
+<button onclick="mood('Great! Keep shining 😊')">😊 Happy</button>
+<button onclick="mood('Take a deep breath, you are doing well 🌿')">😐 Okay</button>
+<button onclick="mood('Talk to a trusted person. You are not alone ❤️')">😢 Sad</button>
+</div>
+<div id="moodBox" class="card" style="display:none"></div>
+
+<button class="primary" onclick="tip()">💡 Safety Tip of the Day</button>
+<div id="tipBox" class="card" style="display:none"></div>
+
+<br><br>
+<button class="sos" onclick="sos()">🚨 SOS Emergency Help</button>
+<div id="sosBox" class="card" style="display:none;background:#ffe5e5">
+<b>Stay calm and follow these steps:</b><br>
+1. Move to a safe public place<br>
+2. Call a trusted family member<br>
+3. Call emergency number 112 in India<br>
+4. Share your live location with a trusted person
+</div>
 </section>
 
-<section id="report"><h2>🚨 Report</h2><p>Report cyber bullying, fake accounts and scams to cybercrime.gov.in or call 1930.</p></section>
-
-<section id="fake"><h2>📰 Fake News Checker</h2><p>Paste news and check source, date and author before sharing.</p><input id="news" placeholder="Paste news here"><br><br><button class="btn" onclick="alert('Check trusted news websites before believing this.')">Check</button></section>
-
-<section id="study"><h2>📚 Study Focus Mode</h2><p id="timer">25:00</p>
-<button class="btn" onclick="setTime(25)">25 mins</button>
-<button class="btn" onclick="setTime(30)">30 mins</button>
-<button class="btn" onclick="setTime(60)">1 hr</button>
-<button class="btn" onclick="setTime(120)">2 hrs</button>
-<button class="btn" onclick="setTime(180)">3 hrs</button><br>
-<button class="btn" onclick="start()">▶ Start Focus</button>
-<button class="btn" onclick="stopT()">⏹ Stop</button></section>
-
-<section id="quiz"><h2>❓ Cyber Safety Quiz</h2><p id="score">Score: 0</p>
-<p><b>Q1. What should you do with a suspicious link?</b></p>
-<button class="opt" onclick="ans(false)">A. Click quickly</button>
-<button class="opt" onclick="ans(true)">B. Do not click, verify first</button>
-<p><b>Q2. Strong password should have?</b></p>
-<button class="opt" onclick="ans(true)">A. Letters, numbers and symbols</button>
-<button class="opt" onclick="ans(false)">B. Your name and 123</button>
-<p><b>Q3. Someone asks for OTP. What to do?</b></p>
-<button class="opt" onclick="ans(false)">A. Share OTP</button>
-<button class="opt" onclick="ans(true)">B. Never share OTP</button>
-<p><b>Q4. Fake news check karne ke liye?</b></p>
-<button class="opt" onclick="ans(true)">A. Check trusted source</button>
-<button class="opt" onclick="ans(false)">B. Forward to all</button>
-<p><b>Q5. Cyber crime helpline number?</b></p>
-<button class="opt" onclick="ans(true)">A. 1930</button>
-<button class="opt" onclick="ans(false)">B. 12345</button>
+<section id="quiz" class="page">
+<h2>🧠 Online Safety Quiz</h2>
+<div class="bar"><div id="fill" class="fill"></div></div>
+<p id="qcount"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="result" class="card" style="display:none"></div>
+<button class="primary" onclick="startQuiz()">Restart Quiz</button>
 </section>
 
-<section id="tips"><h2>💡 Safety Tips</h2><p>Use strong passwords, enable 2-step verification, don't share OTP, keep profile private.</p></section>
+<section id="study" class="page">
+<h2>⏰ Focus Study Timer</h2>
+<p class="center">Choose your study time and stay focused.</p>
+<div class="grid">
+<button onclick="setTime(25)">25 Mins</button>
+<button onclick="setTime(30)">30 Mins</button>
+<button onclick="setTime(60)">1 Hour</button>
+<button onclick="setTime(120)">2 Hours</button>
+<button onclick="setTime(180)">3 Hours</button>
+</div>
+<div id="timer">25:00</div>
+<div class="grid">
+<button class="primary" onclick="startTimer()">▶ Start</button>
+<button onclick="pauseTimer()">⏸ Pause</button>
+<button onclick="resetTimer()">↻ Reset</button>
+</div>
+<div id="studyMsg" class="card center">Ready to focus 📚</div>
+</section>
 
-<section id="team"><h2>👥 Team 11 Members</h2>
-<p>Member 1: <b>Hansika</b></p><p>Member 2: <b>Navya</b></p><p>Member 3: <b>Nabi</b></p><p>Member 4: <b>Satya</b></p><p>Member 5: <b>Mani Harshith</b></p></section>
+<section id="team" class="page">
+<h2>👥 Team 11 Members</h2>
+<div class="grid">
+<div class="member"><div class="avatar">👩‍💻</div><h3>Hansika</h3><p>Team Leader</p></div>
+<div class="member"><div class="avatar">🧑‍💻</div><h3>Member 2</h3><p>Designer</p></div>
+<div class="member"><div class="avatar">🧑‍💻</div><h3>Member 3</h3><p>Developer</p></div>
+<div class="member"><div class="avatar">🧑‍💻</div><h3>Member 4</h3><p>Content</p></div>
+<div class="member"><div class="avatar">🧑‍💻</div><h3>Member 5</h3><p>Tester</p></div>
+</div>
+<div class="card center"><b>Together we built SafeConnect for a safer digital world 🌍</b></div>
+</section>
+</div>
+<p class="center" style="color:white">Made with ❤️ by Team 11</p>
+</div>
 
 <script>
-let score=0,sec=1500,int;
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function connect(){let n=document.getElementById('name').value||'Friend';document.getElementById('welcome').innerHTML='<h3>✅ Welcome '+n+'!</h3><p>You are connected safely. Choose Quiz, Study or Fake News above.</p>';alert('Welcome '+n)}
-function ans(c){if(c){score++;alert('Correct!')}else{alert('Wrong answer')}document.getElementById('score').innerText='Score: '+score}
-function setTime(m){sec=m*60;draw()}
-function draw(){document.getElementById('timer').innerText=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
-function start(){stopT();int=setInterval(()=>{if(sec>0){sec--;draw()}else{stopT();alert('Focus time completed!')}},1000)}
-function stopT(){clearInterval(int)}
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id=='quiz') startQuiz();
+}
+function connect(){
+let n=document.getElementById('name').value.trim()||'Friend';
+let w=document.getElementById('welcome');
+w.style.display='block';
+w.innerHTML='<b>Welcome '+n+'! 🎉</b><br>You are connected safely to SafeConnect.';
+}
+function mood(t){
+let m=document.getElementById('moodBox');
+m.style.display='block';m.innerText=t;
+}
+let tips=[
+'Never share your password or OTP with anyone.',
+'Use a strong password with letters, numbers and symbols.',
+'Do not click unknown links in messages.',
+'Keep your social media account private.',
+'Always tell a trusted adult if someone troubles you online.'
+];
+function tip(){
+let t=document.getElementById('tipBox');
+t.style.display='block';
+t.innerText='💡 '+tips[Math.floor(Math.random()*tips.length)];
+}
+function sos(){
+let s=document.getElementById('sosBox');
+s.style.display=s.style.display=='block'?'none':'block';
+}
+
+let quiz=[
+{q:'What should you never share online?',o:['Password and OTP','Your favourite colour','School name'],a:0},
+{q:'A stranger asks for your photo. What will you do?',o:['Send it','Block and tell a trusted adult','Chat more'],a:1},
+{q:'Which is a strong password?',o:['123456','hansika','H@nsi#2026'],a:2},
+{q:'You get a free gift link. What is safest?',o:['Click quickly','Share with friends','Do not click unknown links'],a:2},
+{q:'Emergency number in India is?',o:['112','1000','12345'],a:0}
+];
+let qi=0,score=0;
+function startQuiz(){qi=0;score=0;document.getElementById('result').style.display='none';loadQ();}
+function loadQ(){
+if(qi>=quiz.length){
+document.getElementById('question').innerText='Quiz Completed 🎉';
+document.getElementById('options').innerHTML='';
+document.getElementById('qcount').innerText='';
+document.getElementById('fill').style.width='100%';
+let r=document.getElementById('result');
+r.style.display='block';
+r.innerHTML='<b>Your Score: '+score+' / 5</b><br>'+(score==5?'Excellent! You are a Safety Star ⭐':score>=3?'Good job! Keep learning 👍':'Try again, you can do it 💪');
+return;
+}
+document.getElementById('fill').style.width=(qi/quiz.length*100)+'%';
+document.getElementById('qcount').innerText='Question '+(qi+1)+' of 5';
+document.getElementById('question').innerText=quiz[qi].q;
+let box=document.getElementById('options');box.innerHTML='';
+quiz[qi].o.forEach((op,i)=>{
+let b=document.createElement('button');
+b.className='opt';b.innerText=op;
+b.onclick=()=>{if(i==quiz[qi].a)score++;qi++;loadQ();};
+box.appendChild(b);
+});
+}
+
+let total=25*60,left=total,interval=null;
+function draw(){
+let h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+document.getElementById('timer').innerText=
+(h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function setTime(min){pauseTimer();total=left=min*60;draw();
+document.getElementById('studyMsg').innerText=min+' minutes selected. Press Start 📚';}
+function startTimer(){
+if(interval)return;
+document.getElementById('studyMsg').innerText='Focus mode ON. Keep your phone away 📵';
+interval=setInterval(()=>{
+if(left>0){left--;draw();}
+else{pauseTimer();document.getElementById('studyMsg').innerText='🎉 Study completed! Great work!';}
+},1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();left=total;draw();
+document.getElementById('studyMsg').innerText='Timer reset. Ready again 📚';}
+draw();
 </script>
 </body>
 </html>
