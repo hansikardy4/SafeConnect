@@ -2,144 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SafeConnect - Team 11</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#eef4ff;color:#222;text-align:center}
-  header{background:#1565c0;color:white;padding:35px 15px}
-  header h1{font-size:42px}
-  header p{margin-top:8px;font-size:18px}
-  section{padding:35px 15px}
-  h2{color:#1565c0;margin-bottom:20px;font-size:30px}
-  .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-  .card{background:white;width:220px;padding:22px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-  .card h3{color:#1565c0;margin-bottom:10px}
-  button{background:#1565c0;color:white;border:none;padding:12px 22px;border-radius:25px;cursor:pointer;font-size:16px;margin:6px}
-  button:hover{background:#0d47a1}
-  .sos{background:#d32f2f}
-  #timer{font-size:48px;font-weight:bold;color:#1565c0;margin:15px}
-  .member{width:210px}
-  .member .tag{color:#1565c0;font-weight:bold;margin:8px 0}
-  .member .role{background:#e3f2fd;padding:6px;border-radius:20px;font-size:14px}
-  footer{background:#1565c0;color:white;padding:18px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#eef4ff;text-align:center;color:#222}
+header{background:#0d47a1;color:#fff;padding:28px}
+section{padding:28px 12px}
+h2{color:#0d47a1;margin-bottom:18px}
+.cards{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.card{background:#fff;width:300px;padding:20px;border-radius:16px;box-shadow:0 4px 14px #0002}
+input,textarea,select{width:100%;padding:11px;margin:7px 0;border:1px solid #bbb;border-radius:10px}
+button{background:#1565c0;color:#fff;border:0;padding:11px 20px;border-radius:25px;margin:5px;cursor:pointer}
+.sos{background:#d32f2f;font-size:18px}
+.post,.note{background:#e3f2fd;padding:12px;border-radius:12px;margin:10px 0;text-align:left}
+#app{display:none}
+#timer{font-size:44px;font-weight:bold;color:#0d47a1}
+.tag{color:#1565c0;font-weight:bold}
+footer{background:#0d47a1;color:#fff;padding:16px}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🛡️ SafeConnect</h1>
-  <p>A Safe Social Networking Website for Students</p>
-  <p><b>Team 11 | ECE-A</b></p>
+<h1>🛡️ SafeConnect</h1>
+<p>Connect Safely. Stay Protected.</p>
+<p><b>Team 11 | ECE-A</b></p>
 </header>
 
-<section>
-  <h2>Our Features</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>🧠 Safety Awareness Quiz</h3>
-      <p>Test your online safety knowledge with 5 questions.</p><br>
-      <button onclick="quiz()">Start Quiz</button>
-      <p id="quizResult"></p>
-    </div>
-
-    <div class="card">
-      <h3>💡 Online Safety Tips</h3>
-      <p>1. Use strong passwords<br>2. Keep profile private<br>3. Verify news before sharing<br>4. Block and report bullies<br>5. Never share OTP</p>
-    </div>
-
-    <div class="card">
-      <h3>⏰ Study Focus Timer</h3>
-      <div id="timer">25:00</div>
-      <button onclick="startTimer()">Start</button>
-      <button onclick="resetTimer()">Reset</button>
-    </div>
-
-    <div class="card">
-      <h3>🚨 Emergency SOS Help</h3>
-      <p>1. Stay calm<br>2. Block the person<br>3. Take screenshots<br>4. Inform parents / teachers</p><br>
-      <button class="sos" onclick="alert('Emergency Help: Inform your parents, teachers or call 112')">SOS Help</button>
-    </div>
-  </div>
+<!-- LOGIN -->
+<section id="loginPage">
+<h2>🔐 Secure Login</h2>
+<div class="cards"><div class="card">
+<input id="name" placeholder="Enter Your Name">
+<input id="email" placeholder="Email / Username">
+<input id="pass" type="password" placeholder="Password">
+<label><input type="checkbox" style="width:auto" onclick="pass.type=this.checked?'text':'password'"> Show Password</label><br>
+<button onclick="login()">Login</button>
+<button onclick="alert('Account Created Successfully! Now Login')">Sign Up</button>
+<p>Demo login: Name + any password</p>
+</div></div>
 </section>
 
+<div id="app">
 <section>
-  <h2>👥 Meet Team 11</h2>
-  <div class="cards">
-
-    <div class="card member">
-      <h3>Member 1</h3>
-      <p><b>M. Navya</b></p>
-      <p>26QM1A0451</p>
-      <p class="tag">"The Team Leader"</p>
-      <p class="role">Leader & Coordinator</p>
-    </div>
-
-    <div class="card member">
-      <h3>Member 2</h3>
-      <p><b>M. Hansika Reddy</b></p>
-      <p>26QM1A0452</p>
-      <p class="tag">"The Developer"</p>
-      <p class="role">Website Developer</p>
-    </div>
-
-    <div class="card member">
-      <h3>Member 3</h3>
-      <p><b>Nabi Rasul</b></p>
-      <p>26QM1A0453</p>
-      <p class="tag">"The Researcher"</p>
-      <p class="role">Content & Research</p>
-    </div>
-
-    <div class="card member">
-      <h3>Member 4</h3>
-      <p><b>N. Satya Gopal</b></p>
-      <p>26QM1A0454</p>
-      <p class="tag">"The Designer"</p>
-      <p class="role">UI Designer</p>
-    </div>
-
-    <div class="card member">
-      <h3>Member 5</h3>
-      <p><b>Mani Harshith</b></p>
-      <p>26QM1A0455</p>
-      <p class="tag">"The Presenter"</p>
-      <p class="role">Tester & Presenter</p>
-    </div>
-
-  </div>
+<h2 id="welcome"></h2>
+<button onclick="location.reload()">Logout</button>
 </section>
 
-<footer>
-  <p>SafeConnect | Team 11 | Department of ECE-A</p>
-  <p>Design Thinking and Sustainable Development</p>
-</footer>
+<!-- SECURE FEED -->
+<section>
+<h2>📚 Secure Study Feed</h2>
+<div class="cards"><div class="card">
+<textarea id="postText" placeholder="Share study related post..."></textarea>
+<button onclick="addPost()">Post Safely</button>
+<div id="feed">
+<div class="post"><b>Teacher:</b> Tomorrow Maths test, revise Matrices chapter.</div>
+<div class="post"><b>Student:</b> Best notes for Physics Unit 1 available in Library.</div>
+</div>
+</div></div>
+</section>
+
+<!-- AI SHIELD -->
+<section>
+<h2>🤖 AI Safety Shield</h2>
+<div class="cards">
+<div class="card">
+<h3>AI Safety Check</h3>
+<textarea id="checkText" placeholder="Paste message / comment here"></textarea>
+<button onclick="aiCheck()">AI Scan</button>
+<p id="aiResult"></p>
+</div>
+<div class="card">
+<h3>Spam Shield</h3>
+<p>📞 Spam Calls: <b id="callStatus">ON - Blocked</b></p>
+<p>💬 Spam Messages: <b>ON - Blocked</b></p>
+<p>🚫 Bad Comments: <b>ON - Auto Block</b></p><br>
+<button onclick="alert('AI Shield is Active and Scanning')">Activate Shield</button>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section>
+<h2>⭐ Main Features</h2>
+<div class="cards">
+<div class="card"><h3>🧠 Safety Quiz</h3><br><button onclick="quiz()">Start Quiz</button><p id="score"></p></div>
+<div class="card"><h3>💡 Safety Tips</h3><p>Strong password, private profile, verify news, block bullies, never share OTP.</p></div>
+<div class="card">
+<h3>⏰ Focus Mode</h3>
+<select id="mins">
+<option value="25">25 Minutes</option><option value="45">45 Minutes</option>
+<option value="60">1 Hour</option><option value="120">2 Hours</option>
+<option value="180">3 Hours</option>
+</select>
+<div id="timer">25:00</div>
+<button onclick="startFocus()">Start</button><button onclick="resetFocus()">Reset</button>
+</div>
+<div class="card">
+<h3>👨‍👩‍👧 Parent Weekly Report</h3>
+<p>Study time, quiz score, blocked spam, safety status</p><br>
+<button onclick="parentReport()">Generate Report</button>
+<p id="report"></p>
+</div>
+</div>
+</section>
+
+<!-- NOTES LIBRARY -->
+<section>
+<h2>📖 Notes Library</h2>
+<div class="cards"><div class="card">
+<input id="noteTitle" placeholder="Subject / Note Title">
+<textarea id="noteText" placeholder="Write notes here"></textarea>
+<button onclick="addNote()">Add Note</button>
+<input placeholder="Search notes..." onkeyup="searchNotes(this.value)">
+<div id="notes">
+<div class="note"><b>Mathematics:</b> Matrices formulas and important questions</div>
+<div class="note"><b>Physics:</b> Unit 1 short notes</div>
+<div class="note"><b>English:</b> Grammar and vocabulary</div>
+</div>
+</div></div>
+</section>
+
+<!-- REPORT + SOS -->
+<section>
+<h2>🚨 Report & Emergency</h2>
+<div class="cards">
+<div class="card">
+<select id="problem"><option>Cyberbullying</option><option>Fake News</option><option>Fake Account</option><option>Spam Call / Message</option><option>Harmful Content</option></select>
+<textarea placeholder="Describe problem"></textarea>
+<button onclick="alert('✅ Report Received Successfully')">Submit Report</button>
+</div>
+<div class="card">
+<h3>One Click SOS</h3><p>Emergency ayithe direct call velthundi</p><br>
+<a href="tel:112"><button class="sos">🚨 SOS - Call 112</button></a>
+</div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section>
+<h2>👥 Meet Team 11</h2>
+<div class="cards">
+<div class="card"><h3>Member 1</h3><b>M. Navya</b><p>26QM1A0451</p><p class="tag">"The Team Leader"</p></div>
+<div class="card"><h3>Member 2</h3><b>M. Hansika Reddy</b><p>26QM1A0452</p><p class="tag">"The Developer"</p></div>
+<div class="card"><h3>Member 3</h3><b>Nabi Rasul</b><p>26QM1A0453</p><p class="tag">"The Researcher"</p></div>
+<div class="card"><h3>Member 4</h3><b>N. Satya Gopal</b><p>26QM1A0454</p><p class="tag">"The Designer"</p></div>
+<div class="card"><h3>Member 5</h3><b>Mani Harshith</b><p>26QM1A0455</p><p class="tag">"The Presenter"</p></div>
+</div>
+</section>
+</div>
+
+<footer>SafeConnect | Team 11 | ECE-A | © 2026</footer>
 
 <script>
-let time = 1500, interval;
-function startTimer(){
-  clearInterval(interval);
-  interval = setInterval(()=>{
-    if(time>0){ time--; showTime(); }
-    else{ clearInterval(interval); alert("Focus time completed! Take a break."); }
-  },1000);
+let user="",quizScore=0,time=1500,timer;
+const bad=["stupid","idiot","hate","kill","badword","spam","free money","otp","lottery","click here"];
+function login(){
+ user=name.value.trim();
+ if(!user||!pass.value){alert("Name and Password enter cheyi");return;}
+ loginPage.style.display="none";app.style.display="block";
+ welcome.innerText="Welcome, "+user+" 👋";
 }
-function resetTimer(){ clearInterval(interval); time=1500; showTime(); }
-function showTime(){
-  let m = Math.floor(time/60), s = time%60;
-  document.getElementById("timer").innerText =
-    String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0');
+function isBad(t){return bad.some(w=>t.toLowerCase().includes(w));}
+function addPost(){
+ let t=postText.value.trim();if(!t)return;
+ if(isBad(t)){alert("🚫 AI Blocked: Bad / Spam comment detected");return;}
+ feed.innerHTML='<div class="post"><b>'+user+':</b> '+t+'</div>'+feed.innerHTML;
+ postText.value="";
+}
+function aiCheck(){
+ let t=checkText.value;
+ aiResult.innerHTML=isBad(t)?"🚫 <b>Unsafe:</b> Spam / Bad content detected and blocked":"✅ <b>Safe:</b> No spam or bad words found";
 }
 function quiz(){
-  let score = 0;
-  if(prompt("Q1. Should you share your OTP? (yes/no)")=="no") score++;
-  if(prompt("Q2. Strong password is important? (yes/no)")=="yes") score++;
-  if(prompt("Q3. Verify news before sharing? (yes/no)")=="yes") score++;
-  if(prompt("Q4. Block a cyberbully? (yes/no)")=="yes") score++;
-  if(prompt("Q5. Keep profile private? (yes/no)")=="yes") score++;
-  document.getElementById("quizResult").innerText = "Your Score: " + score + " / 5";
+ quizScore=0;
+ if(prompt("Share OTP? yes/no")=="no")quizScore++;
+ if(prompt("Strong password important? yes/no")=="yes")quizScore++;
+ if(prompt("Verify news before sharing? yes/no")=="yes")quizScore++;
+ if(prompt("Block cyberbully? yes/no")=="yes")quizScore++;
+ if(prompt("Keep profile private? yes/no")=="yes")quizScore++;
+ score.innerText="Your Score: "+quizScore+" / 5";
+}
+function show(){timerEl()}
+function timerEl(){
+ let h=Math.floor(time/3600),m=Math.floor(time%3600/60),s=time%60;
+ document.getElementById("timer").innerText=(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function startFocus(){
+ time=mins.value*60;clearInterval(timer);
+ timer=setInterval(()=>{if(time>0){time--;timerEl();}else{clearInterval(timer);alert("Focus Completed!");}},1000);
+}
+function resetFocus(){clearInterval(timer);time=mins.value*60;timerEl();}
+function parentReport(){
+ report.innerHTML="📊 <b>Weekly Report - "+user+"</b><br>Quiz Score: "+quizScore+"/5<br>Spam Blocked: 12<br>Bad Comments Blocked: 3<br>Focus Mode: Active<br>Status: ✅ Safe";
+}
+function addNote(){
+ if(!noteTitle.value||!noteText.value)return;
+ notes.innerHTML='<div class="note"><b>'+noteTitle.value+':</b> '+noteText.value+'</div>'+notes.innerHTML;
+ noteTitle.value="";noteText.value="";
+}
+function searchNotes(q){
+ document.querySelectorAll(".note").forEach(n=>n.style.display=n.innerText.toLowerCase().includes(q.toLowerCase())?"block":"none");
 }
 </script>
-
 </body>
 </html>
