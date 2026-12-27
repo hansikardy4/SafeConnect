@@ -159,10 +159,12 @@ footer{background:#0d47a1;color:#fff;padding:16px}
 let user="",quizScore=0,time=1500,timer;
 const bad=["stupid","idiot","hate","kill","badword","spam","free money","otp","lottery","click here"];
 function login(){
- user=name.value.trim();
- if(!user||!pass.value){alert("Name and Password enter cheyi");return;}
- loginPage.style.display="none";app.style.display="block";
- welcome.innerText="Welcome, "+user+" 👋";
+ user=document.getElementById("name").value.trim();
+ let password=document.getElementById("pass").value;
+ if(!user||!password){alert("Name and Password enter cheyi");return;}
+ document.getElementById("loginPage").style.display="none";
+ document.getElementById("app").style.display="block";
+ document.getElementById("welcome").innerText="Welcome, "+user+" 👋";
 }
 function isBad(t){return bad.some(w=>t.toLowerCase().includes(w));}
 function addPost(){
