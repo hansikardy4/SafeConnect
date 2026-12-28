@@ -2,243 +2,534 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafeConnect - Think Smart Stay Safe Online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeConnect | Student Safety</title>
+
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--main:#06b6d4;--text:#ffffff}
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;transition:.3s}
-header{background:var(--main);color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:34px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:rgba(0,0,0,.2)}
-nav button,.theme button{white-space:nowrap}
-main{max-width:1000px;margin:auto;padding:10px}
-.card{background:var(--card);margin:14px 0;padding:18px;border-radius:16px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border-radius:9px;border:1px solid #ccc;font-size:16px}
-button{background:var(--main);color:white;border:0;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
-.sos{background:red!important;font-size:22px;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.theme{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-a{color:var(--main);font-weight:bold}
-.stat{font-size:28px;font-weight:bold;color:var(--main)}
-li{margin:7px 0}
-footer{text-align:center;padding:20px}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f2f5fb;color:#202b45;
+}
+header{
+ background:linear-gradient(120deg,#152b60,#3867c8);
+ color:white;padding:22px 18px;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:10px;
+}
+header h2{margin:0}
+nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:12px;background:white;
+ position:sticky;top:0;z-index:5;
+}
+nav button{
+ border:0;padding:11px 15px;border-radius:20px;
+ background:#eaf0ff;color:#24458c;
+ font-weight:bold;white-space:nowrap;cursor:pointer;
+}
+nav button:hover{background:#cbd9ff}
+main{max-width:1050px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:white;padding:19px;border-radius:16px;
+ margin:12px 0;box-shadow:0 3px 15px #182b5010;
+}
+h3{color:#24458c;margin-top:0}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px;
+}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #ccd5e7;border-radius:9px;
+ font-size:15px;
+}
+button,.action{
+ border:0;border-radius:9px;padding:12px 16px;
+ background:#315bc2;color:white;font-weight:bold;
+ cursor:pointer;margin:4px 2px;
+}
+button:hover{opacity:.88}
+.red{background:#e53935}
+.green{background:#218b5a}
+.orange{background:#e58b20}
+.muted{color:#68758e;font-size:13px}
+#clock{font-size:25px;font-weight:bold}
+#timer{font-size:48px;text-align:center;font-weight:bold;color:#315bc2}
+.task{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;padding:10px;
+ border-bottom:1px solid #eee;
+}
+.done{text-decoration:line-through;color:#888}
+#sosButton{
+ width:170px;height:170px;border-radius:50%;
+ font-size:27px;background:#e52232;
+ box-shadow:0 0 0 12px #ffe0e0;
+ margin:25px auto;display:block;
+}
+footer{text-align:center;padding:20px;color:#71809b}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🛡️ SafeConnect</h1>
-<p>Think Smart, Stay Safe Online</p>
-<p id="clock"></p>
+ <div>
+  <h2>🛡 SafeConnect</h2>
+  <p>Stay Safe. Stay Focused. Stay Connected.</p>
+ </div>
+ <div>
+  <div id="clock"></div>
+  <div id="today"></div>
+ </div>
 </header>
 
 <nav>
-<button onclick="go('loginBox')">Login</button>
-<button onclick="go('sosBox')">SOS</button>
-<button onclick="go('aiBox')">AI Chatbot</button>
-<button onclick="go('studyBox')">Study</button>
-<button onclick="go('calendarBox')">Calendar</button>
-<button onclick="go('parentBox')">Parent Dashboard</button>
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('sos')">SOS</button>
+ <button onclick="showPage('study')">Study</button>
+ <button onclick="showPage('planner')">Planner</button>
+ <button onclick="showPage('safety')">Safety</button>
+ <button onclick="showPage('parent')">Parent Report</button>
 </nav>
 
 <main>
 
-<div class="card">
-<h2>🎨 Select Theme - 10 Versions Combined</h2>
-<div class="theme">
-<button onclick="theme('#0f172a','#1e293b','#06b6d4','#fff')">1 Neon</button>
-<button onclick="theme('#667eea','rgba(255,255,255,.25)','#ff6b9d','#fff')">2 Glass</button>
-<button onclick="theme('#fff7ed','#ffffff','#f97316','#111')">3 School</button>
-<button onclick="theme('#ecfdf5','#ffffff','#059669','#111')">4 Parent Pro</button>
-<button onclick="theme('#ffffff','#ffffff','#111111','#111')">5 Minimal</button>
-<button onclick="theme('#000000','#18181b','#dc2626','#fff')">6 Dark SOS</button>
-<button onclick="theme('#fdf2f8','#ffffff','#a855f7','#111')">7 Pastel</button>
-<button onclick="theme('#eff6ff','#ffffff','#2563eb','#111')">8 Blue Dashboard</button>
-<button onclick="theme('#111827','#1f2937','#7c3aed','#fff')">9 Mobile App</button>
-<button onclick="theme('#111111','#1c1917','#d4af37','#facc15')">10 Premium Gold</button>
-</div>
-</div>
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="card">
+  <h2 id="welcome">Welcome to SafeConnect 👋</h2>
+  <p>Your personal student safety and productivity dashboard.</p>
+  <input id="studentName" placeholder="Enter your name">
+  <button onclick="saveName()">Save Name</button>
+ </div>
 
-<div class="card" id="loginBox">
-<h2>🔐 Login / Register</h2>
-<input id="name" placeholder="Student Name">
-<input id="email" placeholder="Email">
-<input id="phone" placeholder="Parent Phone Number">
-<input id="pass" type="password" placeholder="Password">
-<select id="role"><option>Student</option><option>Parent</option><option>Teacher</option></select>
-<button onclick="login()">Login / Register</button>
-<button onclick="logout()">Logout</button>
-<p id="userInfo"></p>
-</div>
+ <div class="grid">
+  <div class="card">
+   <h3>🛡 Safety Status</h3>
+   <p id="safetyStatus">Safety centre ready</p>
+   <button onclick="showPage('safety')">Check Safety</button>
+  </div>
+  <div class="card">
+   <h3>📚 Study Time</h3>
+   <p id="studyStatus">Ready to focus</p>
+   <button onclick="showPage('study')">Start Studying</button>
+  </div>
+  <div class="card">
+   <h3>📅 Today's Tasks</h3>
+   <p id="taskCount">0 tasks</p>
+   <button onclick="showPage('planner')">Open Planner</button>
+  </div>
+  <div class="card">
+   <h3>🚨 Emergency</h3>
+   <p>Emergency assistance shortcut.</p>
+   <button class="red" onclick="showPage('sos')">Open SOS</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3>✨ Daily Motivation</h3>
+  <p id="quote">Small steps every day lead to big achievements!</p>
+  <button onclick="newQuote()">New Motivation</button>
+ </div>
+</section>
 
-<div class="card" id="sosBox">
-<h2>🚨 SOS Emergency</h2>
-<button class="sos" onclick="sos()">🚨 SEND SOS</button>
-<p id="sosMsg"></p>
-</div>
+<!-- SOS -->
+<section id="sos" class="page">
+ <div class="card">
+  <h2>🚨 Emergency SOS Centre</h2>
+  <p>In an emergency, use the button below to open your phone's emergency dialler.</p>
+  <button id="sosButton" onclick="callEmergency()">SOS</button>
+  <p class="muted" style="text-align:center">
+   India emergency number: 112. Your phone will ask you to confirm the call.
+  </p>
+ </div>
+ <div class="card">
+  <h3>📞 Emergency Contact</h3>
+  <input id="contactName" placeholder="Emergency contact name">
+  <input id="contactPhone" type="tel" placeholder="Contact phone number">
+  <button onclick="saveContact()">Save Contact</button>
+  <button class="green" onclick="callContact()">Call Contact</button>
+  <button class="orange" onclick="shareEmergency()">Share Emergency Message</button>
+ </div>
+ <div class="card">
+  <h3>Emergency Safety Tips</h3>
+  <ul>
+   <li>Move towards a safe, public place if possible.</li>
+   <li>Contact a trusted adult.</li>
+   <li>Call 112 for immediate emergency assistance in India.</li>
+   <li>Share your location with a trusted person when safe.</li>
+  </ul>
+ </div>
+</section>
 
-<div class="grid">
-<div class="card" id="aiBox">
-<h2>🤖 AI Chatbot</h2>
-<input id="question" placeholder="Ask: bullying, password, study, spam">
-<button onclick="chat()">Ask AI</button>
-<p id="answer"></p>
-</div>
+<!-- STUDY -->
+<section id="study" class="page">
+ <div class="card">
+  <h2>📚 Smart Study Focus</h2>
+  <p>Select your study duration.</p>
+  <select id="duration">
+   <option value="25">25 Minutes</option>
+   <option value="30">30 Minutes</option>
+   <option value="45">45 Minutes</option>
+   <option value="60">1 Hour</option>
+   <option value="90">1.5 Hours</option>
+   <option value="120">2 Hours</option>
+   <option value="150">2.5 Hours</option>
+   <option value="180">3 Hours</option>
+  </select>
+  <div id="timer">25:00</div>
+  <div style="text-align:center">
+   <button onclick="startTimer()">▶ Start</button>
+   <button class="orange" onclick="pauseTimer()">Ⅱ Pause</button>
+   <button class="red" onclick="resetTimer()">↻ Reset</button>
+  </div>
+  <p id="timerMessage" style="text-align:center">Ready to focus!</p>
+ </div>
+ <div class="card">
+  <h3>Study Tips</h3>
+  <ul>
+   <li>Keep your phone away from distractions.</li>
+   <li>Set one clear learning goal.</li>
+   <li>Take short breaks between sessions.</li>
+   <li>Review what you learned.</li>
+  </ul>
+ </div>
+</section>
 
-<div class="card">
-<h2>🛡️ Cyberbullying + Spam Detection</h2>
-<textarea id="message" rows="4" placeholder="Paste message here"></textarea>
-<button onclick="checkMessage()">Check Message</button>
-<p id="checkResult"></p>
-</div>
-</div>
+<!-- PLANNER -->
+<section id="planner" class="page">
+ <div class="card">
+  <h2>📅 Daily Planner</h2>
+  <p>Manage your daily activities and deadlines.</p>
+  <input id="taskDate" type="date">
+  <input id="taskInput" placeholder="Enter your task">
+  <button onclick="addTask()">+ Add Task</button>
+  <h3>My Tasks</h3>
+  <div id="taskList"></div>
+ </div>
+ <div class="card">
+  <h3>📝 Today's Progress</h3>
+  <p id="progress">Completed: 0 / 0</p>
+ </div>
+</section>
 
-<div class="card" id="studyBox">
-<h2>📚 Study Materials</h2>
-<div class="grid">
-<div><h3>NCERT</h3><a target="_blank" href="https://ncert.nic.in/textbook.php">Open NCERT Books</a></div>
-<div><h3>Khan Academy</h3><a target="_blank" href="https://www.khanacademy.org">Open Lessons</a></div>
-<div><h3>Cyber Safety</h3><a target="_blank" href="https://www.youtube.com/results?search_query=cyber+safety+for+students">Watch Videos</a></div>
-<div><h3>Study Timer</h3><p class="stat" id="timer">25:00</p><button onclick="startTimer()">Start 25 Min Study</button></div>
-</div>
-</div>
+<!-- SAFETY -->
+<section id="safety" class="page">
+ <div class="card">
+  <h2>🔐 AI Safety Centre</h2>
+  <p>Check suspicious text or messages for possible warning signs.</p>
+  <textarea id="message" rows="5"
+  placeholder="Paste a suspicious message here..."></textarea>
+  <button onclick="checkMessage()">Scan Message</button>
+  <div id="scanResult"></div>
+  <p class="muted">
+   This is a basic keyword-based screening tool, not a real AI detector.
+   It cannot guarantee that a message is safe.
+  </p>
+ </div>
+ <div class="card">
+  <h3>🛡 Cyber Safety Rules</h3>
+  <ul>
+   <li>Never share passwords or OTPs.</li>
+   <li>Avoid unknown links and attachments.</li>
+   <li>Block and report bullying.</li>
+   <li>Verify information before sharing it.</li>
+   <li>Tell a trusted adult about online threats.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>🚩 Report an Incident</h3>
+  <select id="incidentType">
+   <option>Cyberbullying</option>
+   <option>Spam or suspicious message</option>
+   <option>Fake news</option>
+   <option>Online harassment</option>
+   <option>Other</option>
+  </select>
+  <textarea id="incidentDetails" placeholder="Describe the incident"></textarea>
+  <button onclick="reportIncident()">Submit Report</button>
+  <div id="reportResult"></div>
+ </div>
+</section>
 
-<div class="card" id="calendarBox">
-<h2>📅 Calendar, Day-to-Day Work & Reminders</h2>
-<input id="task" placeholder="Example: Maths homework">
-<input id="taskDate" type="datetime-local">
-<button onclick="addTask()">Add Reminder</button>
-<ul id="taskList"></ul>
-</div>
-
-<div class="card" id="parentBox">
-<h2>👨‍👩‍👧 Parent Dashboard</h2>
-<div class="grid">
-<div>Student<p class="stat" id="pName">-</p></div>
-<div>Total Alerts<p class="stat" id="pAlerts">0</p></div>
-<div>Reminders<p class="stat" id="pTasks">0</p></div>
-<div>SOS Count<p class="stat" id="pSos">0</p></div>
-</div>
-<button onclick="enableNotifications()">🔔 Enable Notifications</button>
-<h3>Notifications</h3>
-<ul id="notifications"></ul>
-</div>
+<!-- PARENT -->
+<section id="parent" class="page">
+ <div class="card">
+  <h2>👨‍👩‍👧 Parent Weekly Report</h2>
+  <p>Review the activity recorded on this device.</p>
+  <div class="grid">
+   <div class="card">
+    <h3>Study Minutes</h3>
+    <h2 id="weeklyStudy">0</h2>
+   </div>
+   <div class="card">
+    <h3>Tasks Completed</h3>
+    <h2 id="weeklyTasks">0</h2>
+   </div>
+   <div class="card">
+    <h3>Reports Submitted</h3>
+    <h2 id="weeklyReports">0</h2>
+   </div>
+  </div>
+  <button onclick="updateReport()">Refresh Report</button>
+  <button class="green" onclick="downloadReport()">Download Weekly Report</button>
+  <p class="muted">
+   This report is stored locally. It is not automatically sent to parents.
+  </p>
+ </div>
+</section>
 
 </main>
-<footer>SafeConnect © 2026 | Safe Students, Safe Future</footer>
+
+<footer>
+ 🛡 SafeConnect | Student Safety & Smart Learning
+ <p>Stay Safe • Stay Smart • Stay Connected</p>
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let alerts=+localStorage.getItem("alerts")||0;
-let sosCount=+localStorage.getItem("sosCount")||0;
+const $ = id => document.getElementById(id);
+const get = (key, fallback) => {
+ try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+ catch { return fallback; }
+};
+const save = (key,value) =>
+ localStorage.setItem(key,JSON.stringify(value));
 
-setInterval(()=>{$("clock").innerText=new Date().toLocaleString()},1000);
-function go(id){$(id).scrollIntoView({behavior:"smooth"})}
-function theme(bg,card,main,text){
-document.documentElement.style.setProperty("--bg",bg);
-document.documentElement.style.setProperty("--card",card);
-document.documentElement.style.setProperty("--main",main);
-document.documentElement.style.setProperty("--text",text);
-localStorage.setItem("theme",JSON.stringify([bg,card,main,text]));
-}
-let savedTheme=JSON.parse(localStorage.getItem("theme")||"null");
-if(savedTheme)theme(...savedTheme);
-
-function login(){
-if(!$("name").value||!$("email").value||!$("pass").value){alert("Fill all details");return}
-let user={name:$("name").value,email:$("email").value,phone:$("phone").value,role:$("role").value};
-localStorage.setItem("safeUser",JSON.stringify(user));
-showUser();addNotification("Login successful: "+user.name);
-}
-function logout(){localStorage.removeItem("safeUser");showUser()}
-function showUser(){
-let u=JSON.parse(localStorage.getItem("safeUser")||"null");
-$("userInfo").innerText=u?`Welcome ${u.name} (${u.role}) - ${u.email}`:"Not logged in";
-$("pName").innerText=u?u.name:"-";updateDashboard();
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ if(id==='parent') updateReport();
 }
 
-function sos(){
-sosCount++;alerts++;
-localStorage.setItem("sosCount",sosCount);localStorage.setItem("alerts",alerts);
-$("sosMsg").innerText="🚨 SOS sent to parent and teacher at "+new Date().toLocaleString();
-addNotification("SOS Emergency Alert Sent");updateDashboard();
-if(navigator.vibrate)navigator.vibrate([300,100,300]);
+function updateClock(){
+ const now=new Date();
+ $('clock').textContent=now.toLocaleTimeString();
+ $('today').textContent=now.toLocaleDateString(undefined,{
+  weekday:'long',year:'numeric',month:'long',day:'numeric'
+ });
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function saveName(){
+ const name=$('studentName').value.trim();
+ if(!name)return alert('Enter your name');
+ save('sc_name',name);
+ loadName();
+}
+function loadName(){
+ const name=get('sc_name','');
+ if(name)$('welcome').textContent='Welcome, '+name+' 👋';
+ $('studentName').value=name;
+}
+loadName();
+
+function callEmergency(){
+ if(confirm('Open your phone dialler to contact emergency services (112)?')){
+  location.href='tel:112';
+ }
+}
+function saveContact(){
+ const name=$('contactName').value.trim();
+ const phone=$('contactPhone').value.trim();
+ if(!name||!phone)return alert('Enter contact name and phone number');
+ if(!/^[0-9+()\-\s]{7,20}$/.test(phone))return alert('Enter a valid phone number');
+ save('sc_contact',{name,phone});
+ alert('Emergency contact saved');
+}
+function loadContact(){
+ const c=get('sc_contact',{});
+ $('contactName').value=c.name||'';
+ $('contactPhone').value=c.phone||'';
+}
+loadContact();
+function callContact(){
+ const c=get('sc_contact',null);
+ if(!c)return alert('Save an emergency contact first');
+ if(confirm('Call '+c.name+'?'))location.href='tel:'+c.phone;
+}
+function shareEmergency(){
+ const c=get('sc_contact',null);
+ if(!c)return alert('Save an emergency contact first');
+ const msg='I need assistance. Please contact me as soon as possible.';
+ if(navigator.share){
+  navigator.share({title:'SafeConnect Emergency',text:msg})
+   .catch(()=>{});
+ }else{
+  location.href='sms:'+c.phone+'?body='+encodeURIComponent(msg);
+ }
 }
 
-function chat(){
-let q=$("question").value.toLowerCase();
-$("answer").innerText=
-q.includes("bully")?"Block the person, save screenshot, report and tell parent/teacher.":
-q.includes("password")?"Use a strong password. Never share password or OTP.":
-q.includes("spam")?"Do not click unknown links. Block and report spam.":
-q.includes("study")?"Study 25 minutes, take 5 minutes break. Revise daily.":
-q.includes("stranger")?"Do not chat with strangers. Do not share photos or location.":
-"Think before you share. Verify information and protect your privacy.";
+// STUDY TIMER
+let remaining=1500,interval=null,studySeconds=0;
+let studyTotal=get('sc_study',0);
+function displayTimer(){
+ const m=Math.floor(remaining/60);
+ const s=remaining%60;
+ $('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-
-function checkMessage(){
-let t=$("message").value.toLowerCase();
-let bad=["hate you","stupid","idiot","ugly","kill you","loser"];
-let spam=["free money","click here","win prize","send otp","lottery","earn money fast"];
-let result=bad.some(w=>t.includes(w))?"⚠️ Cyberbullying Detected!":
-spam.some(w=>t.includes(w))?"⚠️ Spam Detected!":"✅ Message Looks Safe";
-$("checkResult").innerText=result;
-if(result.includes("⚠️")){alerts++;localStorage.setItem("alerts",alerts);addNotification(result);updateDashboard()}
-}
-
-function addTask(){
-if(!$("task").value||!$("taskDate").value){alert("Enter task and date");return}
-let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
-tasks.push($("task").value+" - "+new Date($("taskDate").value).toLocaleString());
-localStorage.setItem("tasks",JSON.stringify(tasks));
-showTasks();addNotification("Reminder added: "+$("task").value);
-}
-function showTasks(){
-let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
-$("taskList").innerHTML=tasks.map((t,i)=>`<li>${t} <button onclick="deleteTask(${i})">Delete</button></li>`).join("");
-updateDashboard();
-}
-function deleteTask(i){
-let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
-tasks.splice(i,1);localStorage.setItem("tasks",JSON.stringify(tasks));showTasks();
-}
-
-function addNotification(text){
-let notes=JSON.parse(localStorage.getItem("notes")||"[]");
-notes.unshift(text+" - "+new Date().toLocaleTimeString());
-localStorage.setItem("notes",JSON.stringify(notes));showNotifications();
-}
-function showNotifications(){
-let notes=JSON.parse(localStorage.getItem("notes")||"[]");
-$("notifications").innerHTML=notes.map(n=>"<li>"+n+"</li>").join("");
-}
-function enableNotifications(){
-if("Notification" in window){
-Notification.requestPermission().then(p=>{
-if(p==="granted")new Notification("SafeConnect",{body:"Notifications Enabled ✅"});
+$('duration').addEventListener('change',()=>{
+ pauseTimer();
+ remaining=Number($('duration').value)*60;
+ displayTimer();
 });
-}
-addNotification("Notifications Enabled");
-}
-
-let timerInterval;
 function startTimer(){
-let sec=25*60;clearInterval(timerInterval);
-timerInterval=setInterval(()=>{
-sec--;
-$("timer").innerText=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
-if(sec<=0){clearInterval(timerInterval);alert("Study time completed! Take a break.");addNotification("Study timer completed")}
-},1000);
+ if(interval)return;
+ if(remaining<=0)return;
+ $('timerMessage').textContent='Stay focused! You can do it.';
+ interval=setInterval(()=>{
+  remaining--;
+  studySeconds++;
+  displayTimer();
+  if(studySeconds>=60){
+   studyTotal++;
+   studySeconds=0;
+   save('sc_study',studyTotal);
+  }
+  if(remaining<=0){
+   pauseTimer();
+   studyTotal+=studySeconds/60;
+   studySeconds=0;
+   save('sc_study',studyTotal);
+   $('timerMessage').textContent='🎉 Study session completed!';
+   alert('Great work! Time for a break.');
+  }
+ },1000);
+}
+function pauseTimer(){
+ clearInterval(interval);
+ interval=null;
+ $('timerMessage').textContent='Timer paused';
+}
+function resetTimer(){
+ pauseTimer();
+ remaining=Number($('duration').value)*60;
+ studySeconds=0;
+ displayTimer();
+ $('timerMessage').textContent='Ready to focus!';
+}
+displayTimer();
+
+// TASKS
+let tasks=get('sc_tasks',[]);
+function addTask(){
+ const title=$('taskInput').value.trim();
+ const date=$('taskDate').value;
+ if(!title||!date)return alert('Enter task and date');
+ tasks.push({title,date,done:false});
+ save('sc_tasks',tasks);
+ $('taskInput').value='';
+ renderTasks();
+}
+function toggleTask(index){
+ tasks[index].done=!tasks[index].done;
+ save('sc_tasks',tasks);
+ renderTasks();
+}
+function deleteTask(index){
+ if(!confirm('Delete this task?'))return;
+ tasks.splice(index,1);
+ save('sc_tasks',tasks);
+ renderTasks();
+}
+function renderTasks(){
+ const today=new Date().toLocaleDateString('en-CA');
+ const list=$('taskList');
+ list.innerHTML='';
+ const visible=tasks.map((t,i)=>({...t,index:i}))
+  .filter(t=>t.date===today);
+ visible.forEach(t=>{
+  const div=document.createElement('div');
+  div.className='task';
+  const label=document.createElement('span');
+  label.textContent=t.title;
+  if(t.done)label.className='done';
+  const check=document.createElement('button');
+  check.textContent=t.done?'Undo':'Done';
+  check.onclick=()=>toggleTask(t.index);
+  const del=document.createElement('button');
+  del.textContent='Delete';
+  del.className='red';
+  del.onclick=()=>deleteTask(t.index);
+  div.append(label,check,del);
+  list.appendChild(div);
+ });
+ $('taskCount').textContent=visible.length+' tasks';
+ const completed=visible.filter(t=>t.done).length;
+ $('progress').textContent='Completed: '+completed+' / '+visible.length;
+}
+$('taskDate').value=new Date().toLocaleDateString('en-CA');
+renderTasks();
+
+// BASIC MESSAGE SCREENING
+function checkMessage(){
+ const msg=$('message').value.trim();
+ if(!msg)return alert('Enter a message to check');
+ const patterns=[
+  /share.*(otp|password|pin)/i,
+  /urgent.*(payment|transfer|money)/i,
+  /click.*link/i,
+  /won.*prize|claim.*reward/i,
+  /account.*(blocked|suspended)/i,
+  /send.*(bank|card).*details/i
+ ];
+ const matches=patterns.filter(p=>p.test(msg)).length;
+ const result=$('scanResult');
+ result.textContent=matches
+ ? '⚠️ Warning: '+matches+' suspicious pattern(s) detected. Do not click links or share private information. Verify independently.'
+ : 'No listed warning patterns detected. This does NOT prove the message is safe.';
+ result.style.color=matches?'#d32f2f':'#218b5a';
 }
 
-function updateDashboard(){
-$("pAlerts").innerText=alerts;
-$("pSos").innerText=sosCount;
-$("pTasks").innerText=JSON.parse(localStorage.getItem("tasks")||"[]").length;
+// INCIDENT REPORT
+let reports=get('sc_reports',[]);
+function reportIncident(){
+ const type=$('incidentType').value;
+ const details=$('incidentDetails').value.trim();
+ if(!details)return alert('Describe the incident');
+ reports.push({type,details,date:new Date().toISOString()});
+ save('sc_reports',reports);
+ $('incidentDetails').value='';
+ $('reportResult').textContent='Report saved on this device.';
+ $('weeklyReports').textContent=reports.length;
 }
-showUser();showTasks();showNotifications();updateDashboard();
+
+// WEEKLY REPORT
+function updateReport(){
+ const weekAgo=Date.now()-7*24*60*60*1000;
+ const weekly=reports.filter(r=>new Date(r.date).getTime()>=weekAgo);
+ $('weeklyStudy').textContent=Math.floor(studyTotal)+' min';
+ $('weeklyTasks').textContent=tasks.filter(t=>t.done).length;
+ $('weeklyReports').textContent=weekly.length;
+}
+function downloadReport(){
+ updateReport();
+ const data={
+  generated:new Date().toLocaleString(),
+  student:get('sc_name','Student'),
+  studyMinutes:Math.floor(studyTotal),
+  tasksCompleted:tasks.filter(t=>t.done).length,
+  reports:reports.filter(r=>new Date(r.date).getTime()>=Date.now()-7*86400000)
+ };
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='SafeConnect-Weekly-Report.json';
+ a.click();URL.revokeObjectURL(url);
+}
+function newQuote(){
+ const quotes=[
+ 'Small steps every day lead to big achievements!',
+ 'Your future is created by what you do today.',
+ 'Focus on progress, not perfection.',
+ 'Stay safe, stay strong and keep learning.',
+ 'Every day is a new opportunity to improve.'
+ ];
+ $('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)];
+}
 </script>
 </body>
 </html>
